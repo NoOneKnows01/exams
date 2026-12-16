@@ -1,4 +1,4 @@
-const CACHE='exams-v1';
+const CACHE='exams-v2';
 const FILES=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png',
  ...['hebrew','latin'].flatMap(s=>[400,500,600,700].map(w=>`fredoka-${s}-${w}-normal.woff2`))];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)));self.skipWaiting()});
