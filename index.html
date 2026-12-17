@@ -312,12 +312,12 @@ function renderTrack(){
   C.slice().sort((a,b)=>a.exam<b.exam?-1:1).forEach(c=>{
     const T=M.T[c.id],G=g[c.id]||0,D=dn[c.id]||0,P=past[c.id]||0;
     let grp,tx;
-    if(c.exam<today){grp='over';tx=`${D} מתוך ${T}`}
+    if(c.exam<today){grp='over';tx=''}
     else if(P===0&&D===0){grp='wait';tx=first[c.id]?`מתחילים ב-${fmt(first[c.id])}`:'אין סלוטים משובצים'}
     else if(D<P){grp='late';tx=`<span class="warn">חסרים ${P-D} עד היום</span>`}
-    else{grp='ok';tx=`${D} מתוך ${T}`}
-    if(G<T&&grp!=='over')tx+=` · <span class="warn">שובצו ${G}/${T}</span>`;
-    sec[grp].push(`<div class="tr">${icon(cIc(c.id,m),c.color,true,22)}<span>${esc(c.name)}<br><small style="color:var(--mut)">מבחן ${fmt(c.exam)}</small></span><div class="pb"><b style="width:${T?Math.min(100,D/T*100):0}%;background:${c.color}"></b><i style="width:${T?Math.max(0,Math.min(100,(P-D)/T*100)):0}%;background:${c.color}"></i></div><span class="tx">${tx}</span></div>`)});
+    else{grp='ok';tx=''}
+    if(G<T&&grp!=='over')tx+=`${tx?' · ':''}<span class="warn">שובצו ${G}/${T}</span>`;
+    sec[grp].push(`<div class="tr">${icon(cIc(c.id,m),c.color,true,22)}<span>${esc(c.name)}<br><small style="color:var(--mut)">מבחן ${fmt(c.exam)}</small></span><div class="pb"><b style="width:${T?Math.min(100,D/T*100):0}%;background:${c.color}"></b><i style="width:${T?Math.max(0,Math.min(100,(P-D)/T*100)):0}%;background:${c.color}"></i></div><span class="tx">${tx?tx+'<br>':''}<small style="color:var(--mut)">${D}/${T} סלוטים</small></span></div>`)});
   const S=(t,a)=>a.length?`<div class="sec">${t}</div>${a.join('')}`:'';
   $('pTrack').innerHTML=`<div class="mhd"><h2>איפה אני</h2>${sparkle(48,'top:6px;left:30px')}</div>
   <div class="st"><div class="stat"><b>${r1(M.slots*st.set.h)}</b><span>שעות בתקופה (${M.slots} סלוטים)</span></div><div class="stat"><b>${r1(doneAll*st.set.h)}</b><span>שעות שבוצעו</span></div><div class="stat"><b>${next?Math.round((pd(next.exam)-pd(today))/864e5):'—'}</b><span>${next?'ימים למבחן ב'+esc(next.short||next.name):'אין מבחנים קרובים'}</span></div><div class="stat"><b>${M.S}</b><span>סלוטי ספייר</span></div></div>
